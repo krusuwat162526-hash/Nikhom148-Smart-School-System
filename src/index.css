@@ -1,0 +1,254 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Prompt', 'Sarabun', system-ui, sans-serif;
+  background-color: #f1f5f9;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.14), transparent 45%),
+    radial-gradient(circle at 85% 30%, rgba(99, 102, 241, 0.10), transparent 40%),
+    radial-gradient(circle at 15% 70%, rgba(14, 165, 233, 0.08), transparent 45%),
+    radial-gradient(circle at 50% 100%, rgba(56, 189, 248, 0.08), transparent 40%);
+  color: #0f172a;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html.dark body {
+  background-color: #091122;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.16), transparent 48%),
+    radial-gradient(circle at 85% 25%, rgba(99, 102, 241, 0.12), transparent 42%),
+    radial-gradient(circle at 15% 72%, rgba(14, 165, 233, 0.10), transparent 45%);
+  color: #f8fafc;
+}
+
+/* Theme-Aware Glassmorphism Panels with Clear Dark-Mode Elevation */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow:
+    0 15px 35px -10px rgba(15, 23, 42, 0.10),
+    0 0 25px 0 rgba(14, 165, 233, 0.08);
+}
+
+html.dark .glass-panel {
+  background: rgba(20, 31, 56, 0.92);
+  border: 1px solid rgba(100, 175, 240, 0.34);
+  box-shadow:
+    0 16px 36px -8px rgba(0, 0, 0, 0.55),
+    0 0 24px 0 rgba(56, 189, 248, 0.12),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+}
+
+.glass-panel-dark {
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(14, 165, 233, 0.24);
+  box-shadow:
+    0 12px 30px -8px rgba(15, 23, 42, 0.10),
+    0 0 20px 0 rgba(14, 165, 233, 0.08);
+}
+
+html.dark .glass-panel-dark {
+  background: rgba(19, 30, 54, 0.92);
+  border: 1px solid rgba(100, 175, 240, 0.30);
+  box-shadow:
+    0 16px 36px -8px rgba(0, 0, 0, 0.55),
+    0 0 24px 0 rgba(56, 189, 248, 0.10),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.11);
+}
+
+.glass-panel-glow {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(14, 165, 233, 0.32);
+  box-shadow:
+    0 18px 40px -12px rgba(15, 23, 42, 0.12),
+    0 0 32px 2px rgba(14, 165, 233, 0.12);
+}
+
+html.dark .glass-panel-glow {
+  background: rgba(22, 35, 62, 0.95);
+  border: 1px solid rgba(56, 189, 248, 0.48);
+  box-shadow:
+    0 20px 48px -10px rgba(0, 0, 0, 0.65),
+    0 0 36px 2px rgba(56, 189, 248, 0.18),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+}
+
+.glass-card-light {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(14, 165, 233, 0.25);
+  box-shadow:
+    0 12px 28px -8px rgba(15, 23, 42, 0.10),
+    0 0 20px 0 rgba(14, 165, 233, 0.08);
+}
+
+html.dark .glass-card-light {
+  background: rgba(24, 38, 66, 0.94);
+  border: 1px solid rgba(96, 165, 250, 0.38);
+  box-shadow:
+    0 16px 36px -10px rgba(0, 0, 0, 0.55),
+    0 0 24px 0 rgba(56, 189, 248, 0.14),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+}
+
+html.dark .glass-card-light:hover {
+  border-color: rgba(56, 189, 248, 0.78);
+  background: rgba(28, 44, 76, 0.98);
+}
+
+.glass-panel-subtle {
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+}
+
+html.dark .glass-panel-subtle {
+  background: rgba(24, 37, 64, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.26);
+}
+
+.glass-card-hover {
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(14, 165, 233, 0.55);
+  box-shadow:
+    0 20px 40px -10px rgba(15, 23, 42, 0.16),
+    0 0 30px 2px rgba(14, 165, 233, 0.18);
+}
+
+html.dark .glass-card-hover:hover {
+  border-color: rgba(56, 189, 248, 0.72);
+  box-shadow:
+    0 20px 42px -10px rgba(0, 0, 0, 0.7),
+    0 0 32px 2px rgba(56, 189, 248, 0.24),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
+}
+
+/* High-Clarity Dark Mode Readability Enhancements */
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #94a3b8;
+  opacity: 1;
+}
+
+/* Glowing Neon & Gradients */
+.glow-cyan-btn {
+  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 50%, #0284c7 100%);
+  background-size: 200% auto;
+  box-shadow: 0 4px 20px rgba(14, 165, 233, 0.42);
+  transition: all 0.3s ease;
+}
+
+.glow-cyan-btn:hover {
+  background-position: right center;
+  box-shadow: 0 6px 28px rgba(56, 189, 248, 0.65);
+  transform: translateY(-1px);
+}
+
+.glow-purple-btn {
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 50%, #7c3aed 100%);
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.42);
+  transition: all 0.3s ease;
+}
+
+.glow-purple-btn:hover {
+  box-shadow: 0 6px 28px rgba(129, 140, 248, 0.68);
+  transform: translateY(-1px);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 16px rgba(56, 189, 248, 0.6);
+}
+
+.text-glow-gold {
+  text-shadow: 0 0 16px rgba(245, 158, 11, 0.6);
+}
+
+/* Animated gradient text */
+.text-gradient-cyan {
+  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 50%, #4f46e5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html.dark .text-gradient-cyan {
+  background: linear-gradient(135deg, #f0f9ff 0%, #7dd3fc 50%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #b45309 0%, #d97706 50%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html.dark .text-gradient-gold {
+  background: linear-gradient(135deg, #fef9c3 0%, #fcd34d 50%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(226, 232, 240, 0.8);
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.9);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(14, 165, 233, 0.5);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.85);
+}
+
+/* Pulse Glow Animation */
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}

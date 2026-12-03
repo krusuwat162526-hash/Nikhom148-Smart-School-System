@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  edudev-hub:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pattani2-edudev-hub
+    ports:
+      - "8085:80"
+    environment:
+      - NODE_ENV=production
+      - VITE_SUPABASE_URL=${VITE_SUPABASE_URL}
+      - VITE_SUPABASE_ANON_KEY=${VITE_SUPABASE_ANON_KEY}
+    restart: unless-stopped
