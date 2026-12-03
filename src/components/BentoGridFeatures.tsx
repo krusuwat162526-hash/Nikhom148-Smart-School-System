@@ -80,20 +80,20 @@ export const BentoGridFeatures: React.FC = () => {
                 </button>
               </div>
 
-              <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 space-y-1.5 text-[0.72rem]">
-                <div className="flex justify-between text-slate-500 dark:text-slate-400">
+              <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2 text-[0.72rem]">
+                <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 text-slate-500 dark:text-slate-300">
                   <span>เลขที่หนังสือ:</span>
                   <span className="text-emerald-600 dark:text-emerald-400 font-bold font-mono">ศธ 04152.01/ว2048</span>
                 </div>
-                <div className="flex justify-between text-slate-500 dark:text-slate-400">
-                  <span>เรื่อง:</span>
-                  <span className="text-sky-700 dark:text-sky-300 font-semibold">แจ้งจัดสรรงบประมาณดำเนินงานโรงเรียนคุณภาพประจำตำบล</span>
+                <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 text-slate-500 dark:text-slate-300">
+                  <span className="shrink-0">เรื่อง:</span>
+                  <span className="text-sky-700 dark:text-sky-300 font-semibold sm:text-right">แจ้งจัดสรรงบประมาณดำเนินงานโรงเรียนคุณภาพประจำตำบล</span>
                 </div>
-                <div className="flex justify-between text-slate-500 dark:text-slate-400">
+                <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 text-slate-500 dark:text-slate-300">
                   <span>ระดับความเร่งด่วน:</span>
                   <span className="text-rose-600 dark:text-rose-400 font-bold">ด่วนที่สุด (ภายใน 24 ชม.)</span>
                 </div>
-                <div className="flex justify-between text-slate-500 dark:text-slate-400">
+                <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 text-slate-500 dark:text-slate-300">
                   <span>AI แนะนำผู้รับผิดชอบ:</span>
                   <span className="text-amber-600 dark:text-amber-300 font-semibold">กลุ่มบริหารงานงบประมาณ & แผนงาน</span>
                 </div>

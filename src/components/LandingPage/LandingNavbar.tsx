@@ -46,9 +46,9 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
   };
 
   return (
-    <nav className="sticky top-0 z-50 bg-white/92 dark:bg-[#111c34]/95 backdrop-blur-xl border-b border-slate-200/90 dark:border-slate-700/90 shadow-sm transition-colors duration-300">
+    <nav className="sticky top-0 z-50 bg-white/92 dark:bg-[#111c34]/95 backdrop-blur-xl border-b border-slate-200/90 dark:border-slate-700/90 shadow-sm transition-colors duration-300 safe-area-top">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 gap-2 sm:gap-4">
+        <div className="flex items-center justify-between min-h-[64px] py-1.5 gap-2 sm:gap-4">
           {/* Left: School & Platform Brand */}
           <button
             type="button"
@@ -96,7 +96,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
             <button
               type="button"
               onClick={onToggleTheme}
-              className="p-2 sm:px-2.5 sm:py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-600 transition cursor-pointer flex items-center gap-1.5 text-xs font-bold"
+              className="p-2 sm:px-2.5 sm:py-1.5 min-h-[40px] min-w-[40px] rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-600 transition cursor-pointer flex items-center justify-center gap-1.5 text-xs font-bold"
               title={theme === 'dark' ? 'เปลี่ยนเป็นโหมดสว่าง' : 'เปลี่ยนเป็นโหมดมืด'}
             >
               {theme === 'dark' ? (
@@ -113,17 +113,17 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
             <button
               type="button"
               onClick={onOpenAuth}
-              className="px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-xl text-xs font-bold text-purple-700 dark:text-purple-200 bg-purple-50 dark:bg-purple-900/60 hover:bg-purple-100 dark:hover:bg-purple-800/80 border border-purple-200 dark:border-purple-500/60 transition-colors cursor-pointer flex items-center gap-1.5"
+              className="px-2.5 sm:px-3.5 py-2 sm:py-1.5 min-h-[40px] rounded-xl text-xs font-bold text-purple-700 dark:text-purple-200 bg-purple-50 dark:bg-purple-900/60 hover:bg-purple-100 dark:hover:bg-purple-800/80 border border-purple-200 dark:border-purple-500/60 transition-colors cursor-pointer flex items-center gap-1.5"
             >
               <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-              <span>{currentUser ? currentUser.username : 'เข้าสู่ระบบ'}</span>
+              <span className="max-w-[84px] sm:max-w-none truncate">{currentUser ? currentUser.username : 'เข้าสู่ระบบ'}</span>
             </button>
 
             {/* Enter Portal CTA */}
             <button
               type="button"
               onClick={onEnterPortal}
-              className="hidden sm:flex px-4 py-1.5 rounded-xl text-xs font-bold text-white bg-purple-600 hover:bg-purple-500 shadow-md shadow-purple-600/25 transition-all active:scale-95 cursor-pointer items-center gap-1.5"
+              className="hidden sm:flex px-4 py-1.5 min-h-[40px] rounded-xl text-xs font-bold text-white bg-purple-600 hover:bg-purple-500 shadow-md shadow-purple-600/25 transition-all active:scale-95 cursor-pointer items-center gap-1.5"
             >
               <span>{currentUser ? 'เข้าสู่พอร์ทัล' : 'เปิดใช้งานระบบ'}</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -134,11 +134,39 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
               type="button"
               aria-label="เปิดเมนูนำทาง"
               onClick={() => setMobileMenuOpen((v) => !v)}
-              className="lg:hidden w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 flex items-center justify-center cursor-pointer"
+              className="lg:hidden w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 flex items-center justify-center cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
           </div>
+        </div>
+
+        {/* Tablet Quick Anchor Strip (md to lg, 768px - 1023px) */}
+        <div className="hidden md:flex lg:hidden items-center gap-1.5 py-2 border-t border-slate-200/80 dark:border-slate-700/80 overflow-x-auto no-scrollbar text-xs font-semibold text-slate-600 dark:text-slate-200">
+          {navLinks.map((link) => (
+            <button
+              key={link.id}
+              type="button"
+              onClick={() => onScrollTo(link.id)}
+              className="px-3 py-1.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 hover:text-sky-600 dark:hover:text-sky-300 whitespace-nowrap transition-colors cursor-pointer"
+            >
+              {link.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Tablet Quick-Scroll Navigation Strip (768px - 1023px) */}
+        <div className="hidden md:flex lg:hidden items-center gap-1.5 py-2 border-t border-slate-200/80 dark:border-slate-700/80 overflow-x-auto no-scrollbar">
+          {navLinks.map((link) => (
+            <button
+              key={link.id}
+              type="button"
+              onClick={() => onScrollTo(link.id)}
+              className="px-3 py-1.5 min-h-[36px] rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100/80 dark:bg-slate-800/80 hover:text-sky-600 dark:hover:text-sky-300 hover:bg-sky-50 dark:hover:bg-slate-700 transition-colors whitespace-nowrap cursor-pointer"
+            >
+              {link.label}
+            </button>
+          ))}
         </div>
 
         {/* Mobile Dropdown Navigation */}

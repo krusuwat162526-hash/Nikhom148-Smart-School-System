@@ -40,7 +40,10 @@ export const HolographicGrid: React.FC<HolographicGridProps> = ({ theme = 'dark'
 
     window.addEventListener('resize', handleResize);
 
-    const particleCount = Math.min(Math.floor(width / 22), 65);
+    const isMobileViewport = width < 640;
+    const particleCount = isMobileViewport
+      ? Math.min(Math.floor(width / 26), 22)
+      : Math.min(Math.floor(width / 22), 55);
     const particles: Particle[] = [];
 
     for (let i = 0; i < particleCount; i++) {

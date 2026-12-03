@@ -256,7 +256,7 @@ export const MetricsAndRoiCalculator: React.FC = () => {
               </div>
 
               {/* Big Result Stats */}
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
                 
                 <div className="p-4 rounded-xl bg-white dark:bg-slate-800/95 border border-slate-200 dark:border-slate-600 space-y-1 shadow-sm">
                   <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-200">

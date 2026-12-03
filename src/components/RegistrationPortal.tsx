@@ -213,8 +213,8 @@ export const RegistrationPortal: React.FC<RegistrationPortalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/80 backdrop-blur-xl animate-in fade-in duration-200">
-      <div className="bg-white dark:bg-[#0a1124] rounded-3xl w-full max-w-5xl overflow-hidden shadow-2xl border border-slate-200 dark:border-sky-500/30 flex flex-col max-h-[92vh]">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 bg-slate-950/80 backdrop-blur-xl animate-in fade-in duration-200">
+      <div className="bg-white dark:bg-[#0a1124] rounded-t-3xl sm:rounded-3xl w-full max-w-5xl overflow-hidden shadow-2xl border border-slate-200 dark:border-sky-500/30 flex flex-col max-h-[92dvh]">
         
         {/* Header */}
         <div className="p-5 sm:p-6 bg-gradient-to-r from-slate-900 via-sky-950 to-slate-900 text-white flex items-start justify-between border-b border-slate-800">

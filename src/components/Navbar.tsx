@@ -169,7 +169,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={onToggleTheme}
-              className="p-2 sm:px-3 sm:py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-600 hover:border-sky-400 text-xs font-bold flex items-center gap-1.5 transition-all shadow-sm cursor-pointer"
+              className="p-2 sm:px-3 sm:py-2 min-h-[40px] min-w-[40px] rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-600 hover:border-sky-400 text-xs font-bold flex items-center justify-center gap-1.5 transition-all shadow-sm cursor-pointer"
               title={theme === 'dark' ? 'เปลี่ยนเป็นโหมดสว่าง (Light Mode)' : 'เปลี่ยนเป็นโหมดมืด (Dark Mode)'}
             >
               {theme === 'dark' ? (
@@ -188,7 +188,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   type="button"
                   onClick={() => setUserMenuOpen(!userMenuOpen)}
-                  className="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl bg-purple-50 dark:bg-purple-950/70 hover:bg-purple-100 dark:hover:bg-purple-900/80 border border-purple-200 dark:border-purple-500/50 text-purple-900 dark:text-purple-100 text-xs font-bold transition cursor-pointer"
+                  className="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 min-h-[40px] rounded-xl bg-purple-50 dark:bg-purple-950/70 hover:bg-purple-100 dark:hover:bg-purple-900/80 border border-purple-200 dark:border-purple-500/50 text-purple-900 dark:text-purple-100 text-xs font-bold transition cursor-pointer"
                 >
                   <div className="w-6 h-6 rounded-full bg-purple-600 text-white font-bold text-[10px] flex items-center justify-center shrink-0">
                     {currentUser.role === 'DIRECTOR'
@@ -302,21 +302,44 @@ export const Navbar: React.FC<NavbarProps> = ({
               </>
             )}
 
-            {/* Mobile Menu Trigger */}
+            {/* Mobile Menu Trigger (phones only; tablets show full horizontal tab bar below) */}
             <button
               type="button"
+              aria-label="เปิดเมนูนำทาง"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800 xl:hidden cursor-pointer"
+              className="p-2 min-h-[40px] min-w-[40px] rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-600 md:hidden flex items-center justify-center cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile / Tablet Dropdown Menu */}
+        {/* Dedicated Tablet Navigation Bar (md to lg screens, 768px - 1279px) */}
+        <nav className="hidden md:flex xl:hidden items-center gap-1.5 mt-3 pt-3 border-t border-slate-200 dark:border-slate-700 overflow-x-auto no-scrollbar">
+          {navButtons.map((btn) => {
+            const isActive = currentView === btn.id;
+            return (
+              <button
+                key={btn.id}
+                type="button"
+                onClick={() => setCurrentView(btn.id)}
+                className={`px-4 py-2 min-h-[40px] rounded-xl text-xs font-bold flex items-center gap-2 transition-all whitespace-nowrap cursor-pointer ${
+                  isActive
+                    ? 'bg-sky-500 text-white shadow-md shadow-sky-500/30'
+                    : 'bg-slate-100/90 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-600'
+                }`}
+              >
+                {btn.icon}
+                <span>{btn.label}</span>
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* Mobile Dropdown Menu (phones < 768px) */}
         {mobileMenuOpen && (
-          <div className="xl:hidden pt-4 mt-3 border-t border-slate-200 dark:border-slate-800 space-y-2 animate-in fade-in">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div className="md:hidden pt-3.5 mt-3 border-t border-slate-200 dark:border-slate-700 space-y-2 animate-in fade-in">
+            <div className="grid grid-cols-2 gap-2">
               {navButtons.map((btn) => (
                 <button
                   key={btn.id}
@@ -325,10 +348,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                     setCurrentView(btn.id);
                     setMobileMenuOpen(false);
                   }}
-                  className={`p-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
+                  className={`p-2.5 min-h-[44px] rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
                     currentView === btn.id
                       ? 'bg-sky-500 text-white shadow-md'
-                      : 'bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800'
+                      : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600'
                   }`}
                 >
                   {btn.icon}
@@ -336,6 +359,19 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </button>
               ))}
             </div>
+            {!currentUser && (
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenRegister();
+                }}
+                className="w-full py-2.5 min-h-[44px] rounded-xl glow-cyan-btn text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-md cursor-pointer"
+              >
+                <UserPlus className="w-4 h-4" />
+                <span>สมัครสมาชิกใหม่</span>
+              </button>
+            )}
           </div>
         )}
 
@@ -351,7 +387,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="ค้นหาระบบงาน, ว.PA, สารบรรณ..."
-                  className="w-full pl-9 pr-8 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/95 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-300 border border-slate-200 dark:border-slate-600 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 shadow-inner"
+                  className="w-full pl-9 pr-8 py-2.5 sm:py-2 rounded-xl bg-slate-50 dark:bg-slate-800/95 text-base sm:text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-300 border border-slate-200 dark:border-slate-600 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 shadow-inner"
                 />
                 {searchQuery && (
                   <button
@@ -372,7 +408,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
 
             {/* Category Filter Pills */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 text-xs">
               <span className="text-slate-600 dark:text-slate-300 flex items-center gap-1 text-[0.68rem] uppercase tracking-wider font-bold mr-1 flex-shrink-0">
                 <Filter className="w-3 h-3 text-sky-500 dark:text-sky-400" />
                 หมวดหมู่:
@@ -384,7 +420,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     key={cat.id}
                     type="button"
                     onClick={() => setSelectedCategory(cat.id)}
-                    className={`px-3 py-1 rounded-xl transition-all font-semibold flex-shrink-0 text-xs cursor-pointer ${
+                    className={`px-3 py-1.5 min-h-[34px] rounded-xl transition-all font-semibold flex-shrink-0 text-xs cursor-pointer ${
                       isSelected
                         ? 'bg-sky-500 text-white shadow-sm shadow-sky-500/30'
                         : 'bg-slate-100 dark:bg-slate-800/90 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-600'

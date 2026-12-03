@@ -242,15 +242,15 @@ export const HeroLanding: React.FC<HeroLandingProps> = ({
                       </div>
                     </div>
 
-                    <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 flex items-center justify-between shadow-sm">
-                      <div className="space-y-0.5">
+                    <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-sm">
+                      <div className="space-y-0.5 min-w-0">
                         <div className="text-slate-900 dark:text-slate-200 font-bold text-xs flex flex-wrap items-center gap-2">
                           <span>หนังสือเวียนเร่งด่วน: แนวทางการเบิกจ่ายเงินปัจจัยพื้นฐานนักเรียนยากจน (CCT)</span>
                           <span className="px-1.5 py-0.5 bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-400 text-[0.65rem] rounded border border-rose-200 dark:border-rose-800">ด่วนที่สุด</span>
                         </div>
                         <p className="text-slate-500 dark:text-slate-400 text-[0.7rem]">ส่งถึง: ทุกโรงเรียนในสังกัด • ผู้รับผิดชอบ: ครูการเงินและธุรการ</p>
                       </div>
-                      <span className="text-[0.7rem] font-mono text-sky-600 dark:text-sky-400 shrink-0 ml-2">10:45 น.</span>
+                      <span className="text-[0.7rem] font-mono text-sky-600 dark:text-sky-400 shrink-0 sm:ml-2">10:45 น.</span>
                     </div>
                   </div>
                 )}

@@ -155,10 +155,10 @@ export const SupabaseDataFlow: React.FC = () => {
               {events.map((ev) => (
                 <div
                   key={ev.id}
-                  className="flex items-center justify-between hover:bg-slate-800/80 px-2 py-1 rounded transition-colors text-[0.75rem]"
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 hover:bg-slate-800/80 px-2 py-1.5 rounded transition-colors text-[0.75rem]"
                 >
-                  <div className="flex items-center gap-2">
-                    <span className="text-slate-500">{ev.time}</span>
+                  <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0">
+                    <span className="text-slate-400">{ev.time}</span>
                     <span
                       className={`px-1.5 py-0.5 rounded font-bold text-[0.65rem] ${
                         ev.type === 'INSERT'
@@ -172,10 +172,10 @@ export const SupabaseDataFlow: React.FC = () => {
                     >
                       {ev.type}
                     </span>
-                    <span className="text-slate-200 font-semibold">[{ev.system}]</span>
-                    <span className="text-slate-300">{ev.message}</span>
+                    <span className="text-slate-100 font-semibold">[{ev.system}]</span>
+                    <span className="text-slate-300 break-words">{ev.message}</span>
                   </div>
-                  <div className="flex items-center gap-2 text-[0.68rem] text-slate-400">
+                  <div className="flex items-center gap-2 text-[0.68rem] text-slate-400 shrink-0">
                     <span>{ev.latencyMs}ms</span>
                     <span className="text-emerald-400 font-bold">{ev.status}</span>
                   </div>

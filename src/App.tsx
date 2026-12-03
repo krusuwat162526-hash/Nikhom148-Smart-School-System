@@ -12,6 +12,7 @@ import { AuthPage } from './components/AuthPage';
 import { RegistrationPortal } from './components/RegistrationPortal';
 import { SystemSettingsPage } from './components/SystemSettingsPage';
 import { SystemManagementPage } from './components/SystemManagementPage';
+import { MobileBottomNav } from './components/MobileBottomNav';
 import { SYSTEMS_DATA } from './data/systems';
 import {
   AppView,
@@ -268,7 +269,7 @@ export const App: React.FC = () => {
 
   // 3. INTERNAL SMART SCHOOL PORTAL VIEWS (Systems Hub / Manage Systems / System Settings)
   return (
-    <div className="relative min-h-screen flex flex-col justify-between p-3 sm:p-6 lg:p-8 text-slate-900 dark:text-slate-100 selection:bg-sky-400 selection:text-slate-900 transition-colors duration-300">
+    <div className="relative min-h-dvh flex flex-col justify-between p-3 pb-24 sm:p-5 sm:pb-24 md:p-6 md:pb-8 lg:p-8 text-slate-900 dark:text-slate-100 selection:bg-sky-400 selection:text-slate-900 transition-colors duration-300">
       {/* Background Holographic Matrix & Floating Particle Canvas */}
       {systemSettings.enableHolographicGrid && <HolographicGrid theme={theme} />}
 
@@ -458,6 +459,13 @@ export const App: React.FC = () => {
         {/* Official Platform Footer */}
         <Footer systemSettings={systemSettings} />
       </div>
+
+      {/* Fixed Mobile Bottom Navigation Bar (phones < 768px) */}
+      <MobileBottomNav
+        currentView={currentView}
+        setCurrentView={setCurrentView}
+        totalSystems={systems.length}
+      />
 
       {/* Modals */}
       <LiveDemoModal system={demoSystem} onClose={() => setDemoSystem(null)} />
